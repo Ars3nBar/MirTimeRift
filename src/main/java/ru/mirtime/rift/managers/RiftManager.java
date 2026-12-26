@@ -187,6 +187,7 @@ public class RiftManager {
         this.isOpen = true;
         this.secondsRemaining = plugin.getConfig().getInt("settings.duration-seconds", 1800);
         lootLimitManager.resetRaidCounters();
+        plugin.getCrateAndBossManager().onRiftOpened(getRiftWorld());
 
         if (portalCenter != null) {
             visualManager.spawnPortalVisuals(portalCenter, portalRadius, true);
@@ -226,6 +227,8 @@ public class RiftManager {
                 p.setHealth(0.0);
             }
         }
+
+        plugin.getCrateAndBossManager().cleanupEntities(riftWorld);
 
         String worldName = plugin.getConfig().getString("settings.rift-world", "rift_world");
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
