@@ -1,0 +1,13 @@
+name: MirTimeRift
+version: 1.0.0
+main: ru.mirtime.rift.MirTimeRift
+api-version: '1.21'
+depend: [Multiverse-Core]
+authors: [ArsenBar]
+description: Кастомный разлом на спавне с 3D-кольцами, экстракшн-рейдами и лимитом лута
+
+commands:
+  rift:
+    description: Управление разломом и порталом
+    usage: /rift <pos1|pos2|setportal|open|close|reload>
+    permission: mirtime.rift.admin
