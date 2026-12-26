@@ -16,19 +16,19 @@
 
     <repositories>
         <repository>
-            <id>purpur-repo</id>
-            <url>https://repo.purpurmc.org/snapshots</url>
+            <id>papermc-repo</id>
+            <url>https://papermc.io</url>
         </repository>
         <repository>
             <id>onull-repo</id>
-            <url>https://repo.onull.org/repository/public/</url>
+            <url>https://onull.org</url>
         </repository>
     </repositories>
 
     <dependencies>
         <dependency>
-            <groupId>org.duckhunt.purpur</groupId>
-            <artifactId>purpur-api</artifactId>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
             <version>1.21.4-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
@@ -38,7 +38,7 @@
             <version>4.3.14</version>
             <scope>provided</scope>
         </dependency>
-    </dependencyes>
+    </dependencies>
 
     <build>
         <defaultGoal>clean package</defaultGoal>
