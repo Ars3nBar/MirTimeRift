@@ -1,0 +1,26 @@
+settings:
+  # Интервал между открытиями разлома в секундах (21600 = 6 часов)
+  cooldown-seconds: 21600
+  # Сколько секунд разлом открыт (1800 = 30 минут)
+  duration-seconds: 1800
+  # За сколько секунд до закрытия блокируется вход со спавна (600 = 10 минут)
+  entry-close-before-seconds: 600
+  # Мир в Multiverse, куда телепортирует разлом
+  rift-world: "rift_world"
+  # Сила отталкивания, если портал ещё закрыт
+  knockback-strength: 1.2
+
+# Жёсткие лимиты редкого лута на весь рейд (глобальный счётчик за один запуск)
+loot-limits:
+  shotgun: 5
+  fpv_drone: 3
+  rare_core: 8
+
+messages:
+  prefix: "<gradient:#00f2fe:#4facfe><bold>РАЗЛОМ</bold></gradient> <dark_gray>»</dark_gray> "
+  portal-closed-actionbar: "<red>✖ Разлом нестабилен! Открытие через: <white>%time%</white>"
+  portal-entry-locked-actionbar: "<red>✖ Вход запечатан! Измерение скоро схлопнется."
+  portal-opened-title: "<gradient:#00f2fe:#4facfe><bold>РАЗЛОМ ОТКРЫТ</bold></gradient>"
+  portal-opened-subtitle: "<gray>Энергетические кольца на спавне активны! Входите за редким лутом.</gray>"
+  portal-warning-5m: "<red><bold>ВНИМАНИЕ!</bold> <gray>Измерение схлопнется через 5 минут! Ищите точки эвакуации!</gray>"
+  portal-collapsed: "<dark_red><bold>РАЗЛОМ СХЛОПНУЛСЯ!</bold> <gray>Все, кто не успел выйти, погибли.</gray>"
