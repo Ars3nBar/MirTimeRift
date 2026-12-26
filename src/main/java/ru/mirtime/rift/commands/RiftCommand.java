@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ru.mirtime.rift.MirTimeRift;
+import ru.mirtime.rift.items.RiftItems;
 import ru.mirtime.rift.managers.RiftManager;
 
 import java.util.ArrayList;
@@ -75,7 +76,30 @@ public class RiftCommand implements CommandExecutor, TabCompleter {
             case "addexit" -> {
                 if (!(sender instanceof Player p)) return true;
                 riftManager.addExitZone(p.getLocation());
-                sender.sendMessage(plugin.mm().deserialize(prefix + "<green>✔ Точка эвакуации (выхода) из разлома добавлена!</green>"));
+                sender.sendMessage(plugin.mm().deserialize(prefix + "<green>✔ Точка эвакуации из разлома добавлена!</green>"));
+            }
+            case "addcrate" -> {
+                if (!(sender instanceof Player p)) return true;
+                plugin.getCrateAndBossManager().addCrate(p.getLocation());
+                sender.sendMessage(plugin.mm().deserialize(prefix + "<gold>✔ 3D-Контейнер Разлома установлен!</gold>"));
+            }
+            case "setboss" -> {
+                if (!(sender instanceof Player p)) return true;
+                plugin.getCrateAndBossManager().setBossSpawn(p.getLocation());
+                sender.sendMessage(plugin.mm().deserialize(prefix + "<red>✔ Точка спавна Хранителя Разлома установлена!</red>"));
+            }
+            case "give" -> {
+                if (!(sender instanceof Player p)) return true;
+                if (args.length < 2) {
+                    sender.sendMessage(plugin.mm().deserialize(prefix + "<yellow>Использование: /rift give <shotgun|ammo|drone></yellow>"));
+                    return true;
+                }
+                switch (args[1].toLowerCase()) {
+                    case "shotgun" -> p.getInventory().addItem(RiftItems.createShotgun());
+                    case "ammo" -> p.getInventory().addItem(RiftItems.createShotgunAmmo(16));
+                    case "drone" -> p.getInventory().addItem(RiftItems.createFpvDrone());
+                }
+                sender.sendMessage(plugin.mm().deserialize(prefix + "<green>✔ Предмет выдан!</green>"));
             }
             case "open" -> {
                 riftManager.openRift();
@@ -98,25 +122,25 @@ public class RiftCommand implements CommandExecutor, TabCompleter {
 
     private void sendHelp(CommandSender sender, String prefix) {
         sender.sendMessage(plugin.mm().deserialize(prefix + "<white>Команды управления разломом:</white>"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift pos1 <dark_gray>- <white>Нижний угол рамки на спавне"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift pos2 <dark_gray>- <white>Верхний противоположный угол рамки"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift setportal <dark_gray>- <white>Создать 3D-кольца внутри рамки"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift addspawn <dark_gray>- <white>Добавить точку спавна в мире разлома"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift addexit <dark_gray>- <white>Добавить точку эвакуации в мире разлома"));
-        sender.sendMessage(plugin.mm().deserialize("<gray>/rift open / close <dark_gray>- <white>Открыть или закрыть разлом вручную"));
+        sender.sendMessage(plugin.mm().deserialize("<gray>/rift pos1 | pos2 | setportal <dark_gray>- <white>Настройка 3D-портала на спавне"));
+        sender.sendMessage(plugin.mm().deserialize("<gray>/rift addspawn | addexit <dark_gray>- <white>Точки входа и выхода в измерении"));
+        sender.sendMessage(plugin.mm().deserialize("<gray>/rift addcrate | setboss <dark_gray>- <white>Поставить 3D-ящик с лутом и точку Босса"));
+        sender.sendMessage(plugin.mm().deserialize("<gray>/rift give <shotgun|ammo|drone> <dark_gray>- <white>Выдать модовые предметы для теста"));
+        sender.sendMessage(plugin.mm().deserialize("<gray>/rift open | close <dark_gray>- <white>Запустить или закрыть рейд вручную"));
     }
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            List<String> subs = Arrays.asList("pos1", "pos2", "setportal", "addspawn", "addexit", "open", "close", "reload");
+            List<String> subs = Arrays.asList("pos1", "pos2", "setportal", "addspawn", "addexit", "addcrate", "setboss", "give", "open", "close", "reload");
             List<String> result = new ArrayList<>();
             for (String s : subs) {
-                if (s.startsWith(args[0].toLowerCase())) {
-                    result.add(s);
-                }
+                if (s.startsWith(args[0].toLowerCase())) result.add(s);
             }
             return result;
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
+            return Arrays.asList("shotgun", "ammo", "drone");
         }
         return List.of();
     }
