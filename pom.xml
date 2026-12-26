@@ -17,11 +17,7 @@
     <repositories>
         <repository>
             <id>papermc-repo</id>
-            <url>https://papermc.io</url>
-        </repository>
-        <repository>
-            <id>onull-repo</id>
-            <url>https://onull.org</url>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
     </repositories>
 
@@ -30,12 +26,6 @@
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
             <version>1.21.4-R0.1-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.onarbox.multiversecore</groupId>
-            <artifactId>multiverse-core</artifactId>
-            <version>4.3.14</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
